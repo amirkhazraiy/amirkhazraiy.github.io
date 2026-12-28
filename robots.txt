@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amirkhazraiy.github.io/sitemap.xml

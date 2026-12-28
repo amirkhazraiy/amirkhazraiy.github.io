@@ -42,6 +42,12 @@ const dialog = $('dialog');
 const form = dialog.querySelector('form');
 const email = $('.direct').href.split('?')[0];
 if(dialog.showModal){
+  const service = new URLSearchParams(location.search).get('service');
+  const kinds = new Map([['web-design','وب‌سایت'],['online-store','فروشگاه اینترنتی'],['custom-software','نرم‌افزار اختصاصی']]);
+  if(fa && kinds.has(service)){
+    form.elements.kind.value = kinds.get(service);
+    dialog.showModal();
+  }
   document.querySelectorAll('[href="#brief"],#brief').forEach(a=>a.onclick=e=>{
     e.preventDefault();
     dialog.showModal();
